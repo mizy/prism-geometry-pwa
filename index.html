@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    STEP · Prism Geometry</title
+  ><link rel="stylesheet" href="./trim.css" /><link rel="stylesheet" href="./step-tree.css?v=prism1" /><link
+    rel="icon"
+    href="./icon-192.png"
+  />
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#142831"><style>
+    #start {
+      background: var(--a);
+      color: #142831;
+      font-weight: bold;
+    }
+    #pick {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    #pick[hidden] {
+      display: none;
+    }
+    #pick strong {
+      justify-content: center;
+      color: var(--a);
+      font: 48px monospace;
+    }
+    aside {
+      gap: 20px;
+    }
+    #stats > div {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    #stats b {
+      color: white;
+      font: 14px monospace;
+    }
+    progress {
+      width: 100%;
+      accent-color: var(--a);
+    }
+    #name {
+      overflow-wrap: anywhere;
+    }
+    #note {
+      line-height: 1.8;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <body>
+    <header><strong>PRISM GEOMETRY</strong><span id="offline">本地解析</span></header>
+    <main>
+      <section id="controls">
+        <div>
+          <small>03　/　B-REP</small>
+          <h1>STEP 本地预览</h1>
+        </div>
+        <label
+          >显示<select id="color">
+            <option>原色 + 光照</option>
+            <option>原色</option>
+          </select></label
+        ><label
+          >弦高 / 源单位<select id="chord">
+            <option>1</option>
+            <option>0.1</option>
+            <option selected>0.02</option>
+            <option>0.005</option>
+            <option>0.002</option>
+            <option value="0.00002">0.00002</option>
+          </select></label
+        >
+        <button id="reset">复位</button><button id="cancel" disabled>取消</button
+        ><button id="start">选择 STEP 文件</button> <input type="file" id="file" accept=".step,.stp" hidden />
+      </section>
+      <div id="layout">
+        <aside id="tree" hidden>
+          <div class="row">
+            <h2>实体树</h2>
+            <button id="all" title="清除筛选、选择和隔离">全部</button>
+          </div>
+          <div id="groups"></div>
+          <div class="row">
+            <button id="showGroup">显示此类</button><button id="hideGroup">隐藏此类</button
+            ><button id="showAll">全部显示</button>
+          </div>
+          <div class="row">
+            <input type="search" id="search" aria-label="搜索实体" placeholder="名称、类型或 #ID" /><button
+              id="order"
+              title="切换 STEP ID 排序"
+            >
+              ↑
+            </button>
+          </div>
+          <button id="scope" hidden></button>
+          <div id="nodes"></div>
+          <div class="row">
+            <button id="prev" aria-label="上一页">‹</button><small id="range"></small
+            ><button id="next" aria-label="下一页">›</button>
+          </div>
+          <div id="detail">选择实体查看 STEP 属性与拓扑关系</div>
+        </aside>
+        <section id="view">
+          <div id="uvf" style="position: absolute; inset: 0"></div>
+          <div id="pick">
+            <strong>＋</strong>
+            <p>拖入 .step 或 .stp 文件</p>
+          </div>
+          <div class="overlay bottom"><span>拖动旋转　滚轮缩放</span></div>
+        </section>
+        <aside>
+          <div class="row">
+            <h2>加载进度</h2>
+            <span id="status">就绪</span>
+          </div>
+          <b id="name">尚未选择文件</b><progress value="0" max="1"></progress>
+          <div id="stats"></div>
+          <div id="note">
+            文件仅在本机处理。面色优先，未指定时继承壳或实体色。未着色区域使用蓝灰色。修改弦高会重新生成网格。
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <span>Rust / WASM　·　OPFS 分页索引　·　按批加载　·　显示缓冲上限 256 MiB</span>
+        <span id="device"></span>
+      </footer>
+    </main>
+    <script type="module" src="./step.js?v=prism2"></script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => document.querySelector('#offline').textContent='可离线使用')
+    .catch(() => document.querySelector('#offline').textContent='离线缓存不可用');
+}
+</script></body>
+</html>
